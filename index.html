@@ -610,5 +610,14 @@ footer{padding:30px 0 110px;border-top:1px solid var(--line);font-size:13px;colo
   }else{rv.forEach(function(r){r.classList.add('in')})}
 })();
 </script>
+<script>
+document.addEventListener('click', function (e) {
+  if (typeof fbq !== 'function') return;
+  var t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest('[data-copy]')) { fbq('trackCustom', 'CopyPromo'); return; }
+  if (t.closest('a[data-form]')) { fbq('trackCustom', 'RegisterClick'); }
+});
+</script>
 </body>
 </html>
